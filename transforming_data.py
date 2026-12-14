@@ -10,11 +10,11 @@ print("\n")
 print(raw_data.head(10))
 print("\n")
 
+
+
+
+
 # Inspect Structure & Data Types-----------------------------------------------------------------------------------
-
-
-
-
 
 """
 (cleaning phase)
@@ -84,9 +84,19 @@ print(data)
 
 print("\n")
 
+# How many rows are in the new table 
+length_of_row = len(data)
+print(f"max count rows in the new table: ",length_of_row)
+print("\n")
+
 # Dectecting duplicating data 
 print("Detecting Duplicated Data")
 print(data.duplicated().sum())
+
+
+# Dropping Duplicate Data 
+
+
 
 print("\n")
 
@@ -97,14 +107,27 @@ print(data.isna().sum())
 print("\n")
 
 # Look at the percentage missing per column, not just counts.
-print(data["city"].isna().mean() * 100)
-print(data["state"].isna().mean() * 100)
-print(data["company_sector"].isna().mean() * 100)
-print(data["amount_usd"].isna().mean() * 100)
-print(data["lead_investor"].isna().mean() * 100)
+print(f"city: {data['city'].isna().mean() * 100:.2f}%")
+print(f"state: {data['state'].isna().mean() * 100:.2f}%")
+print(f"company_sector: {data['company_sector'].isna().mean() * 100:.2f}%")
+print(f"amount_usd: {data['amount_usd'].isna().mean() * 100:.2f}%")
+print(f"lead_investor: {(data['lead_investor'].isna().sum() / len(data)) * 100:.2f}%")
 
 
 # Decide column by column: drop the rows, fill with a value, or leave as missing.
+
+    # Remove missing amount_usd rows
+
+    # Enforce numeric formatting on amount_usd
+
+    # 3. Trim extra spaces in text columns: Remove any accidental leading or trailing blank spaces from lead_investor, city, state, and company_sector.
+
+    # 4. Fill missing text values with "Unknown": Replace empty cells in those four text columns with the word "Unknown" so you preserve the rest of the row's data without breaking groupings or charts.
+
+    
+
+
+
 
 
 
