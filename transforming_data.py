@@ -1,4 +1,5 @@
 import pandas as pd
+import jinja2
 
 # Importing The Raw_data:
 raw_data = pd.read_csv(r"C:\Users\Jaime Manzueta\Startup-Funding-Analysis\raw_data\us_startup_funding_2019_2026_sample.csv").convert_dtypes()
@@ -94,8 +95,6 @@ print("Detecting Duplicated Data")
 print(data.duplicated().sum())
 
 
-# Dropping Duplicate Data 
-
 
 
 print("\n")
@@ -118,28 +117,26 @@ print(f"lead_investor: {(data['lead_investor'].isna().sum() / len(data)) * 100:.
 
     # Remove missing amount_usd rows
 
-    # Enforce numeric formatting on amount_usd
-
-    # 3. Trim extra spaces in text columns: Remove any accidental leading or trailing blank spaces from lead_investor, city, state, and company_sector.
-
-    # 4. Fill missing text values with "Unknown": Replace empty cells in those four text columns with the word "Unknown" so you preserve the rest of the row's data without breaking groupings or charts.
-
-    
+data.dropna(subset="amount_usd")
 
 
+    # Trim extra spaces in text columns: Remove any accidental leading or trailing blank spaces from lead_investor, city, state, and company_sector.
+def check_for_whitespaces(columns):
+    check_whitespaces = data[columns].str.contains(r'/s', na=False)
+    return len(check_whitespaces)
 
 
-
-
-
-
+print(f"checking if company_name has whitespace: ", check_for_whitespaces("company_name"))
+print(f"checking if amount_status has whitespace: ", check_for_whitespaces("amount_status"))
+print(f"checking if lead_investor has whitespace: ", check_for_whitespaces("lead_investor"))
+print(f"checking if country has whitespace: ", check_for_whitespaces("country"))
 
 
 
+    # Fill missing text values with "Unknown": Replace empty cells in those four text columns with the word "Unknown" so you preserve the rest of the row's data without breaking groupings or charts.
 
-
-
-
+is_missing_text = data['lead_investor'].isna() | data['lead_investor'].str.fullmatch(r'\s*', na=False)
+print(is_missing_text)
 
 
 """
